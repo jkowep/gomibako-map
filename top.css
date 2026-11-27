@@ -66,3 +66,18 @@ body, html {
 #current-btn:hover {
     background: lightgray;
 }
+
+/* 言語切り替えのプルダウン */
+#lang-select {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    color: black;
+    border: 2px solid gray;
+    border-radius: 5px;
+    padding: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}

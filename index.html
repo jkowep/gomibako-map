@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="jp">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,10 +11,15 @@
 </head>
 <body>
     <div id="map"></div>
-    <!-- ボタンを追加 -->
-    <button id="current-btn">現在地に戻る</button>
 
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <script src="top.js"></script>
+    <!-- 言語切り替え -->
+    <select id="lang-select" aria-label="Language">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+    </select>
+
+    <button id="current-btn"></button>
 </body>
 </html>
