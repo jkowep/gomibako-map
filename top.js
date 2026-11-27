@@ -244,23 +244,28 @@ document.getElementById('current-btn').addEventListener('click', function() {
 });
 
 // ---- 言語切り替え ----
-const langSelect = document.getElementById('lang-select');
+const langButtons = document.querySelectorAll('#lang-switch button');
 const currentBtn = document.getElementById('current-btn');
 
 function applyLanguage() {
     document.documentElement.lang = currentLang;
     currentBtn.textContent = t('currentBtn');
-    langSelect.value = currentLang;
+    // 選択中の言語のボタンだけ強調する
+    langButtons.forEach(function(b) {
+        b.classList.toggle('active', b.dataset.lang === currentLang);
+    });
     // 開いているポップアップは古い言語のままなので閉じる
     map.closePopup();
 }
 
-langSelect.addEventListener('change', function() {
-    currentLang = langSelect.value;
-    try {
-        localStorage.setItem('lang', currentLang);
-    } catch (e) { /* 保存できなくても動作には影響なし */ }
-    applyLanguage();
+langButtons.forEach(function(b) {
+    b.addEventListener('click', function() {
+        currentLang = b.dataset.lang;
+        try {
+            localStorage.setItem('lang', currentLang);
+        } catch (e) { /* 保存できなくても動作には影響なし */ }
+        applyLanguage();
+    });
 });
 
 applyLanguage();
